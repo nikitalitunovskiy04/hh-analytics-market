@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# HH API
+# HH API (оставлено для обратной совместимости со старым hh_loader.py)
 HH_API_BASE = "https://api.hh.ru"
 HH_USER_AGENT = os.getenv("HH_USER_AGENT", "")
 HH_TOKEN = os.getenv("HH_TOKEN", "")
@@ -47,3 +47,15 @@ HIGH_VOLUME_AREAS: list[int] = [1, 2]
 
 # Словарь навыков (заполняется в фазе 4 из raw.skill_dictionary)
 SKILLS_DICT: dict[str, list[str]] = {}
+
+# ============================================================================
+# Настройки веб-скрапинга hh.ru (Playwright)
+# ============================================================================
+HH_SCRAPER_ENABLED = os.getenv("HH_SCRAPER_ENABLED", "false").lower() == "true"
+HH_SEARCH_URL = os.getenv("HH_SEARCH_URL", "https://hh.ru/search/vacancy")
+HH_VIEWPORT_WIDTH = int(os.getenv("HH_VIEWPORT_WIDTH", "1920"))
+HH_VIEWPORT_HEIGHT = int(os.getenv("HH_VIEWPORT_HEIGHT", "1080"))
+SCRAPER_DELAY_MIN = float(os.getenv("SCRAPER_DELAY_MIN", "3.0"))
+SCRAPER_DELAY_MAX = float(os.getenv("SCRAPER_DELAY_MAX", "7.0"))
+SCRAPER_MAX_PAGES = int(os.getenv("SCRAPER_MAX_PAGES", "20"))
+SCRAPER_HEADLESS = os.getenv("SCRAPER_HEADLESS", "false").lower() == "true"

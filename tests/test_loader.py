@@ -1,5 +1,8 @@
 ﻿"""Тесты загрузчика hh.ru (без сети)."""
 
+import os
+os.environ.setdefault("HH_USER_AGENT", "test-agent/1.0 (test@example.com)")
+
 from datetime import date
 from unittest.mock import MagicMock, patch
 
@@ -47,10 +50,8 @@ def test_fetch_with_date_split_recurses() -> None:
         call_count["n"] += 1
         mock_response = MagicMock()
         if call_count["n"] == 1:
-            # Первый вызов — широкий период, слишком много результатов
             mock_response.json.return_value = {"pages": 20, "found": 2500, "items": []}
         else:
-            # Подпериоды — по одной вакансии
             mock_response.json.return_value = {
                 "pages": 1,
                 "found": 1,
